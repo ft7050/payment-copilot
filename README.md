@@ -1,36 +1,123 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Payment Copilot
 
-## Getting Started
+Agente de inteligência artificial para otimização dos custos de recebimento de pequenas e médias empresas que utilizam múltiplas maquininhas.
 
-First, run the development server:
+Projeto desenvolvido para o desafio técnico de Product Manager Tech Specialist — IA da Serasa Experian.
+
+## Demonstração
+
+https://payment-copilot.vercel.app
+
+## Problema
+
+PMEs que utilizam diferentes operadoras de pagamento podem incorrer em custos desnecessários por não identificar a maquininha mais econômica para cada modalidade de pagamento.
+
+## Solução
+
+O Payment Copilot utiliza IA generativa e tool calling para:
+
+- Recomendar a maquininha mais econômica no momento da venda.
+- Identificar oportunidades de economia no histórico transacional.
+- Consultar taxas públicas e condições promocionais de mercado.
+- Comparar taxas contratuais fictícias com taxas públicas.
+
+## Arquitetura
+
+- Frontend: Next.js e React.
+- Backend: Next.js API Routes e TypeScript.
+- IA: OpenAI Responses API — GPT-4.1 mini.
+- Orquestração: function calling.
+- Dados transacionais: JSON sintético.
+- API externa: MaquinaTop.
+- Hospedagem: Vercel.
+
+## Ferramentas do agente
+
+| Ferramenta | Responsabilidade |
+|---|---|
+| get_payment_rates | Consultar taxas públicas de mercado. |
+| optimize_payment | Recomendar a operadora de menor custo para uma transação. |
+| analyze_sales | Analisar vendas históricas e calcular oportunidades de economia. |
+
+O agente seleciona ferramentas conforme a intenção do usuário. Os cálculos financeiros são determinísticos, executados em TypeScript.
+
+## Como executar localmente
+
+Clone o repositório:
+
+```bash
+git clone https://github.com/ft7050/payment-copilot.git
+cd payment-copilot
+npm install
+```
+
+Crie um arquivo `.env.local` contendo:
+
+```env
+OPENAI_API_KEY=sua_chave
+```
+
+Execute:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Acesse http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Fontes de dados
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Base sintética: 1.024 transações distribuídas em 90 dias.
+- Operadoras: Cielo, InfinitePay e Mercado Pago.
+- Modalidades: débito, crédito à vista e Pix.
+- Taxas contratuais: fictícias.
+- Taxas públicas: https://www.maquinatop.com.br/api/taxas.json
 
-## Learn More
+Dados públicos fornecidos por MaquinaTop, sob licença CC BY 4.0.
 
-To learn more about Next.js, take a look at the following resources:
+## Resultados do experimento
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Indicador | Resultado |
+|---|---:|
+| Transações analisadas | 1.024 |
+| Faturamento bruto | R$ 87.981,70 |
+| Taxas originais | R$ 2.095,99 |
+| Taxas otimizadas | R$ 1.594,50 |
+| Economia potencial | R$ 501,49 |
+| Redução potencial de custos | 23,93% |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Os resultados representam uma simulação com dados sintéticos, não economia efetivamente realizada.
 
-## Deploy on Vercel
+## Qualidade e segurança
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Cálculos monetários em centavos.
+- Credenciais armazenadas em variáveis de ambiente.
+- Tratamento de erros das ferramentas.
+- Validação determinística de solicitações de parcelamento.
+- Evidências das ferramentas executadas disponíveis na interface.
+- Nenhum dado pessoal real utilizado.
+- Nenhuma transação financeira executada.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Limitações do MVP
+
+- Taxas contratuais fictícias.
+- Histórico limitado a 90 dias.
+- Ausência de memória entre solicitações.
+- Ausência de autenticação e controle de consumo por usuário.
+- Sem suporte a parcelamento, bandeiras ou antecipação.
+- Sem integração com PDVs ou adquirentes.
+- Taxas públicas não garantem elegibilidade comercial.
+- Seleção automática de ferramentas não garante sua execução em todas as solicitações.
+
+## Próximos passos
+
+- Validar a proposta com PMEs reais.
+- Incorporar taxas contratuais personalizadas.
+- Integrar dados transacionais.
+- Expandir modalidades e critérios de otimização.
+- Implementar autenticação, observabilidade e controle de custos.
+- Avaliar integração com WhatsApp e PDVs.
+
+## Desenvolvimento com IA
+
+Construído com apoio do ChatGPT, utilizando geração de código, revisão de arquitetura, diagnóstico de erros e testes iterativos com supervisão humana.
